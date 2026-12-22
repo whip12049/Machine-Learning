@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-df = pd.read_csv("kadaiyoudata.csv", header=None)
+df = pd.read_csv("data1.csv", header=None)
 
 # 各次数のフィッティング係数を計算
 res1 = np.polyfit(df[0], df[1], 1)
