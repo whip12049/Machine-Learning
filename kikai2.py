@@ -4,7 +4,7 @@ import pandas as pd
 
 df = pd.read_csv("kadaiyoudata.csv", header=None)
 
-# 1. 各次数のフィッティング係数を計算
+# 各次数のフィッティング係数を計算
 res1 = np.polyfit(df[0], df[1], 1)
 res2 = np.polyfit(df[0], df[1], 2)
 res3 = np.polyfit(df[0], df[1], 3)
@@ -20,9 +20,7 @@ p4 = np.poly1d(res4)
 p5 = np.poly1d(res5)
 p10 = np.poly1d(res10)
 
-# --------------------------------------------------
-# 【追加箇所】実データに対する二乗誤差の和（SSE）を計算
-# --------------------------------------------------
+# 実データに対する二乗誤差の和（SSE）を計算
 x_real = df[0]  # 実データのX座標
 y_real = df[1]  # 実データのY座標（正解値）
 
@@ -42,7 +40,6 @@ print(f" 5次: {sse5:.6f}")
 print(f"10次: {sse10:.6f}")
 print("-----------------------------------")
 
-# 2. グラフ描画用のデータを作成
 x = np.linspace(0, 1, 100)
 
 y1 = p1(x)
@@ -52,7 +49,6 @@ y4 = p4(x)
 y5 = p5(x)
 y10 = p10(x)
 
-# 3. グラフのプロット
 plt.scatter(df[0], df[1], label="Original")
 plt.plot(x, y1, label="1")
 plt.plot(x, y2, label="2")
