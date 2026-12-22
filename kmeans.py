@@ -33,7 +33,6 @@ for i in range(3):
   
 cluster = AgglomerativeClustering(n_clusters=n, linkage="average").fit_predict(x)
 
-# 描画のためのラベルの付けなおし
 print (cluster)
 
 
